@@ -440,25 +440,26 @@
          * ============================================================================
          */
         let audioCtx = null;
-        let soundEnabled = false;
+        let soundEnabled = true;
 
-        function initAudio() {
-            if (!audioCtx) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AudioContext();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
+function initAudio() {
+  soundEnabled = true;
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+}
 
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            const icon = document.getElementById('soundIcon');
-            const label = document.getElementById('soundLabel');
-            if (soundEnabled) {
-                initAudio();
-                icon.textContent = '🔊';
+function toggleSound() {
+  soundEnabled = true;
+  initAudio();
+  const icon = document.getElementById('soundIcon');
+  const label = document.getElementById('soundLabel');
+  if (icon) icon.textContent = '🔊';
+  if (label) label.textContent = 'Âm Thanh: Bật';
                 label.textContent = 'Âm Thanh: Bật';
                 playChimeSound(523.25, 0.4); // Nốt C5 nhẹ nhàng
                 showToast('Đã khai mở Linh Âm Hệ Thống!');
